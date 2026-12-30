@@ -1,16 +1,117 @@
 # Local Indian Voices
 
-Turn a plain text script into clean narration in an Indian English voice, with subtitles. It runs on one laptop graphics card, needs no internet after setup, and costs nothing per minute.
+A voice studio that runs entirely on your own computer. Turn a script into clean narration in an Indian English voice, record and clean your own voice, change it live, or invent a new voice with dials.
+
+![Voice Studio: the Script screen](docs/images/studio-script.png)
 
 - **Ten ready voices:** five men and five women, all invented from written descriptions. None copies a real person.
-- **Checked sound:** every line is read two or three times. The cleanest take with clear words is kept.
-- **One command:** a script goes in; WAV, MP3 and SRT subtitles come out.
+- **Checked sound:** every line is read two or more times, and the cleanest take with clear words is kept.
+- **Private and free:** no account, no upload, no cost per minute. It works offline after setup.
 
-```powershell
-python say.py my-script.txt
-```
+[![Download Voice Studio](docs/images/btn-studio.svg)](https://github.com/cosmicparadox11/local-indian-voices/archive/refs/heads/main.zip)
+
+**Start here:** download, unzip, and double-click **`Install or Update.bat`**. Then double-click **`Voice Studio.bat`**.
 
 ![How the pipeline works](docs/images/how-it-works.svg)
+
+## The studio
+
+| Screen | What you can do |
+|---|---|
+| **Script** | Write a script for one or two voices. Watch each line being recorded, with its clearness and word check. Pick another take, try a line again, or click a line to change its words. Put music underneath, and export everything for a video editor. |
+| **Record** | Record yourself, with a teleprompter and a level warning. Remove noise, mains hum and some echo, and compare with the original in one click. With the [add-ons](#downloads), keep only your own voice, or speak in a saved voice. Save the recording as your own voice. |
+| **Live** | Change your pitch, size and tone while you speak, with about 0.1 s of delay. With the [add-ons](#downloads), speak as a saved voice, remove other people's voices, and send the result to Zoom, Meet, OBS or a game. Mute, or hold a key to talk. Type a sentence and a saved voice says it. |
+| **Voices** | Hear every voice and choose the defaults. Make a new one with dials for age, pitch, warmth, energy and speed, plus personality, accent and role. Teach it how to say names. |
+| **Add-ons** | Download each extra on its own, check for updates, and see at a glance whether everything is installed. |
+
+**Personalities** set the speed, pauses, tone and expression together: Natural, Documentary, Storyteller, News, Excited, Calm and Film trailer. Speed, pause, tone and pitch dials change a finished narration in about a second, with no new recording.
+
+**Your own presets** work on the Script, Record and Live screens. Set the dials, choose "Save these settings" and give them a name.
+
+**Advanced controls** cover the number of takes, expression, variety, word-check weight, clearness goal, seed, evenness, air and loudness. Effects are Radio, Robot, Hall, Cave, Double and Whisper.
+
+The strip at the bottom always shows what is happening, how much graphics memory is in use, and a Stop button.
+
+| Record and clean | Change your voice live |
+|---|---|
+| ![Record screen](docs/images/studio-record.png) | ![Live screen](docs/images/studio-live.png) |
+
+| Make a voice | Light theme |
+|---|---|
+| ![Voices screen](docs/images/studio-voices.png) | ![Light theme](docs/images/studio-light.png) |
+
+### Works with your files and editor
+
+- **Drop a file anywhere:** a text file or subtitles become the script. A sound or video file opens in Record, or becomes the background music when you are on the Script screen.
+- **Background music** loops to the right length, stays below the voice, drops further while someone speaks, and fades in and out. Two dials set how much.
+- **Download all as ZIP** holds the voice, the version with music, every line as its own file, subtitles, and `timings.json` with the exact start and end of each line.
+- **Edit in Record** sends a finished narration to the Record screen, to clean it, change its voice or add an effect.
+
+**Using a dial:** drag up or down, use the arrow keys, or double-click to reset. Hold Shift while dragging for fine changes.
+**Keys:** `1` to `5` change the screen, `Space` plays or pauses, and `R` records. While the live voice is on, `M` mutes, and holding `T` talks if "Hold T to talk" is ticked.
+
+### Use your own voice
+
+1. In **Record**, read the text shown for 8 to 20 seconds in a quiet room.
+2. Open "Save this as a voice", check the words, name it and confirm that the voice is yours.
+3. Choose it in **Script**. The copy follows the mood of the recording, so save one voice for each mood: calm, excited, serious.
+
+Your recordings, voices and projects stay in the `me` folder. Git ignores that folder, so they are never uploaded with the code. Removed items go to `me/removed`.
+
+### Connect another program
+
+While the studio is open, any program on the same computer can ask it to speak:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:7860/api/say -Method Post -Headers @{"X-Studio"="1"} -Body '{"text":"Namaste.","voice":"young-male"}'
+```
+
+The answer has the addresses of a WAV and an MP3. The studio only listens on this computer, and it refuses requests from other websites.
+
+### How well the cleaning works
+
+We added noise to a clean recording and compared the result with the original:
+
+| Noise added | Match with the clean voice, before | After, at 60% | Noise in pauses |
+|---|---|---|---|
+| Heavy (10 dB below the voice) | 10 dB | 18 dB | 22 dB quieter |
+| Medium (20 dB) | 20 dB | 25 dB | 22 dB quieter |
+| Light (30 dB) | 30 dB | 33 dB | 22 dB quieter |
+
+This removes steady noise, such as a fan, AC or hiss, and needs no add-on. It reduces room echo only slightly. For other people talking, traffic or music, use the Voice Cleaner add-on.
+
+The Voice Cleaner has not been measured here yet. Its developers' own figures are on its [model page](https://huggingface.co/inworld/voice-isolator-v1.5).
+
+## Downloads
+
+Only the studio and its two voice models are needed. Everything else is optional, and each add-on is a separate download.
+
+**Easiest way:** open the studio, choose **Add-ons**, and press the download button on the one you want. It downloads the model and its code, checks both, and can continue after a break. `Install or Update.bat` can fetch all of them at once.
+
+![Add-ons screen with separate download buttons, updates and a health check](docs/images/studio-addons.png)
+
+| | What it adds | Model and licence |
+|---|---|---|
+| [![Narrator model](docs/images/btn-narrator.svg)](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Reads scripts. **Needed**; the installer downloads it. | Qwen3-TTS 1.7B Base, Apache 2.0 |
+| [![Voice maker model](docs/images/btn-maker.svg)](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Makes new voices. **Needed**; the installer downloads it. | Qwen3-TTS 1.7B VoiceDesign, Apache 2.0 |
+| [![Voice Cleaner](docs/images/btn-cleaner.svg)](https://huggingface.co/inworld/voice-isolator-v1.5/resolve/14391577db79d697cd9128bf04d0cb8ce511c2b9/denoiser.safetensors?download=true) | Keeps your voice and removes other people, traffic, clatter and music from a recording. | [Voice Isolator 1.5](https://huggingface.co/inworld/voice-isolator-v1.5) by Inworld, Apache 2.0 |
+| [![Voice Changer](docs/images/btn-changer.svg)](https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/s3gen.safetensors?download=true) | Turns your voice into a saved voice and keeps your own timing and acting. | [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) by Resemble AI, MIT |
+| [![Live Focus](docs/images/btn-focus.svg)](https://huggingface.co/arbazsiddiqui/voxlock) | Removes other people's voices while you speak live. Runs on the processor. | [VoxLock 1.4](https://huggingface.co/arbazsiddiqui/voxlock) by Arbaz Siddiqui, Apache 2.0 |
+| [![Virtual Cable](docs/images/btn-cable.svg)](https://vb-audio.com/Cable/) | Sends your live voice to Zoom, Meet, OBS or a game. | [VB-CABLE](https://vb-audio.com/Cable/) by VB-Audio, free, donations welcome |
+
+Or use the command line:
+
+```powershell
+python addons.py                      # what there is, and what you already have
+python addons.py get cleaner          # one add-on: cleaner, changer, focus or cable
+python addons.py get all              # all four, about 1.7 GB
+```
+
+**If you use the buttons above for Voice Cleaner or Voice Changer,** save the file in `addons/cleaner` or `addons/changer`, then press Download in the studio. It checks your file and fetches only the small missing parts. To remove an add-on, delete its folder.
+
+**Virtual Cable** adds a Windows sound driver, so you run its installer yourself: right-click `VBCABLE_Setup_x64.exe`, choose **Run as administrator**, then restart Windows. On the Live screen of the studio, press **Use it**. In Zoom or OBS, choose **CABLE Output** as the microphone.
+
+**Why these models:** we compared the open models available in December 2026. Voice Isolator 1.5 replaced two older choices, MossFormer2 and DeepFilterNet, because one model does both jobs at full 48 kHz quality. For live voices, MeanVC2 and X-VC promise a shorter delay. Both need several extra models from other sites and more setup, so they are not included yet.
 
 ## Listen
 
@@ -37,15 +138,27 @@ Each voice reads the same three lines at about the same loudness. Open a file an
 
 You need Windows 10 or 11, an NVIDIA graphics card with 8 GB of memory, Python 3.11, [ffmpeg](https://ffmpeg.org) and about 15 GB of free disk space.
 
+1. [Download the ZIP](https://github.com/cosmicparadox11/local-indian-voices/archive/refs/heads/main.zip) and unzip it, or use `git clone`.
+2. Double-click `Install or Update.bat` and type `1`. It downloads about 9 GB of voice models, plus the program parts and add-ons. If it stops, run it again and it continues.
+3. Double-click `Voice Studio.bat`.
+
+The installer was built on one computer and has not been run on a second one yet. If something is missing, it says what and how to get it.
+
+### Update or add features
+
+The same script does everything. Run it by double-clicking, or from PowerShell:
+
 ```powershell
-git clone https://github.com/cosmicparadox11/local-indian-voices
-cd local-indian-voices
-powershell -ExecutionPolicy Bypass -File setup.ps1
+python update.py             # look only: what is here, what is missing, what is newer
+python update.py all         # install or update everything, with all add-ons
+python update.py studio      # update the studio only
+python update.py cleaner     # one add-on: cleaner, changer, focus or cable
+python update.py shortcut    # put a Voice Studio shortcut on the desktop
 ```
 
-This makes a Python environment in `qwen/` and downloads the two models into `models/`. The pipeline was built and tested on one computer. The setup script lists the same versions, but it has not been run on a second computer yet.
+The **Add-ons** screen has the same choices as buttons. An update never touches your recordings, voices, scripts or presets. The program files it replaces are kept in `backup`. The studio looks for updates only when you press the button, and sends nothing about you. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
-## Narrate a script
+## Narrate from the command line
 
 Write a text file:
 
@@ -75,7 +188,7 @@ The result goes into `said/example-script/`.
 | `--voices` | lists the voices |
 
 - **Numbers** are written out for you: `₹60 crore`, `$36 billion`, `1989`, `20%`, `2nd`, `90 nm` and `F404`.
-- **Names** that come out wrong go into `say-as.json`, for example `"ISRO": "Issro"`.
+- **Names** that come out wrong go into the Voices screen, or into `say-as.json`, for example `"ISRO": "Issro"`.
 - **After an edit**, only the changed lines are recorded again.
 
 ## Models
@@ -91,6 +204,8 @@ The result goes into `said/example-script/`.
 | Licence | Apache 2.0 | Apache 2.0 |
 
 Both are by the Qwen team at Alibaba: [code](https://github.com/QwenLM/Qwen3-TTS), [technical report](https://arxiv.org/abs/2601.15621). The models are not stored in this repository, and nothing here was trained or fine-tuned.
+
+The studio keeps the model loaded between requests, so later lines start at once. It frees the graphics card after two idle minutes.
 
 **Measured on an RTX 4070 Laptop (8 GB):** 1.5 to 1.9 seconds of work per second of speech, counting all takes, and about 7 GB of graphics memory. Loading the model adds a minute or more. Only one model fits at a time, so `gpu_wait.py` waits for other known jobs to finish.
 
@@ -152,12 +267,19 @@ The speech models are Qwen's work, and Qwen's own guide suggests designing a voi
 3. **It is made for Indian narration.** It has ten Indian English voices, and it reads crore, lakh, rupees and names the way a narrator would say them.
 4. **It fits an 8 GB laptop card.** Models take turns, and recordings queue behind other jobs instead of crashing them.
 5. **It finishes the job.** You get levelled audio and subtitles, and an edit records only the changed lines.
+6. **Recording, cleaning, live changing and narration share one local app.** A recording can become a voice, and that voice can read a script a minute later.
 
-Each idea exists elsewhere on its own. In a short search in December 2026 we did not find another open project that puts them together, but that search was not exhaustive.
+Each idea exists elsewhere on its own, and larger open projects such as [Voicebox](https://github.com/jamiepine/voicebox) offer more speech models and a full timeline editor. In a short search in December 2026 we did not find another open project that picks takes by measured noise and is built for Indian narration, but that search was not exhaustive.
 
 ## Limits
 - English only so far. The models support ten languages, and Hindi is not one of them.
-- Windows only, because of the word check and the graphics card queue.
+- Windows only, because of the word check and the graphics card queue. Use Chrome or Edge for the studio; choosing the output device needs one of them.
+- Without the Voice Changer add-on, the live changer only shifts pitch and voice size.
+- Voice Cleaner works best with one other person. A loud crowd is reduced, not removed. It needs the graphics card to be quick.
+- Live Focus learns your voice in the first few seconds of speech, and the sound pauses briefly when it switches on. Its output has telephone-like detail, up to 8 kHz.
+- The Voice Changer adds an inaudible mark to finished recordings that says the sound was made by AI. Live sound does not have this mark.
+- Voice Cleaner and Voice Changer are still being tested on the graphics card. Speaking live in a saved voice has a longer delay than the pitch changer, because it works in pieces of about half a second.
+- The Base model takes no written directions for emotion. Personality comes from the voice, the expression dial, speed, pauses and tone.
 - The accent comes from a description, so its strength can vary between voices.
 - Four of the men are close in pitch (122 to 134 Hz) and differ mainly in tone and pace.
 
@@ -165,6 +287,12 @@ Each idea exists elsewhere on its own. In a short search in December 2026 we did
 
 | File | Use |
 |---|---|
+| `studio.py`, `Voice Studio.bat` | open the studio |
+| `update.py`, `Install or Update.bat` | install, update and add features; `setup.ps1` installs the engine only |
+| `studio/` | the app: local server, voice engine and web pages |
+| `addons.py`, `power.py` | download the add-ons, and run them; both also work on their own |
+| `clean_voice.py` | cleans and changes a recording; also works on its own |
+| `script_text.py`, `finish.py`, `listen.py` | numbers to words, joining and subtitles, word and pitch checks |
 | `say.py` | script to finished audio and subtitles |
 | `narrate.py` | records lines and keeps the best take |
 | `design_voices.py`, `library.json` | make new voices |
@@ -180,4 +308,8 @@ Each idea exists elsewhere on its own. In a short search in December 2026 we did
 ## Fair use
 - Copy a real person's voice only with their permission.
 - Say that a voice is AI-made where the platform asks for it.
-- No licence has been chosen for this repository yet. The Qwen models have their own Apache 2.0 licence.
+- Do not use a changed voice to pass as someone else.
+
+## Licence
+
+The code, voices and samples in this repository are under the [MIT licence](LICENSE). The Qwen3-TTS models are downloaded separately, under their own Apache 2.0 licence. The add-ons, ffmpeg and the Python packages have their own licences too. None of them is included in this repository.

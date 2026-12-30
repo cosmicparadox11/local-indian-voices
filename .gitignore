@@ -5,7 +5,9 @@
 /new-voices/
 /compare/
 /me/
+/addons/
 __pycache__/
 *.log
 *.tmp
 .env
+/backup/
