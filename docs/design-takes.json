@@ -1,0 +1,324 @@
+{
+ "young-male": [
+  {
+   "take": 0,
+   "clearness": 12.2,
+   "pitch": 160,
+   "usable": true
+  },
+  {
+   "take": 1,
+   "clearness": 11.1,
+   "pitch": 139,
+   "usable": true
+  },
+  {
+   "take": 2,
+   "clearness": 9.5,
+   "pitch": 132,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 9.9,
+   "pitch": 137,
+   "usable": false
+  },
+  {
+   "take": 4,
+   "clearness": 10.7,
+   "pitch": 173,
+   "usable": false
+  },
+  {
+   "take": 5,
+   "clearness": 10.4,
+   "pitch": 140,
+   "usable": true
+  },
+  {
+   "take": 6,
+   "clearness": 11.6,
+   "pitch": 115,
+   "usable": false
+  },
+  {
+   "take": 7,
+   "clearness": 12.8,
+   "pitch": 203,
+   "usable": false
+  },
+  {
+   "take": 8,
+   "clearness": 10.4,
+   "pitch": 149,
+   "usable": true
+  },
+  {
+   "take": 9,
+   "clearness": 12.4,
+   "pitch": 140,
+   "usable": true
+  }
+ ],
+ "deep-male": [
+  {
+   "take": 0,
+   "clearness": 14.1,
+   "pitch": 122,
+   "usable": false
+  },
+  {
+   "take": 1,
+   "clearness": 10.8,
+   "pitch": 105,
+   "usable": true
+  },
+  {
+   "take": 2,
+   "clearness": 13.4,
+   "pitch": 100,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 9.9,
+   "pitch": 94,
+   "usable": true
+  }
+ ],
+ "story-male": [
+  {
+   "take": 0,
+   "clearness": 14.0,
+   "pitch": 129,
+   "usable": true
+  },
+  {
+   "take": 1,
+   "clearness": 11.4,
+   "pitch": 121,
+   "usable": true
+  },
+  {
+   "take": 2,
+   "clearness": 10.3,
+   "pitch": 133,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 9.6,
+   "pitch": 125,
+   "usable": true
+  }
+ ],
+ "news-male": [
+  {
+   "take": 0,
+   "clearness": 10.3,
+   "pitch": 100,
+   "usable": false
+  },
+  {
+   "take": 1,
+   "clearness": 11.5,
+   "pitch": 100,
+   "usable": false
+  },
+  {
+   "take": 2,
+   "clearness": 15.5,
+   "pitch": 136,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 11.3,
+   "pitch": 91,
+   "usable": false
+  }
+ ],
+ "young-female": [
+  {
+   "take": 0,
+   "clearness": 14.7,
+   "pitch": 293,
+   "usable": false
+  },
+  {
+   "take": 1,
+   "clearness": 15.3,
+   "pitch": 238,
+   "usable": true
+  },
+  {
+   "take": 2,
+   "clearness": 15.9,
+   "pitch": 245,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 14.1,
+   "pitch": 264,
+   "usable": true
+  },
+  {
+   "take": 4,
+   "clearness": 14.9,
+   "pitch": 233,
+   "usable": true
+  },
+  {
+   "take": 5,
+   "clearness": 14.8,
+   "pitch": 250,
+   "usable": true
+  },
+  {
+   "take": 6,
+   "clearness": 16.2,
+   "pitch": 226,
+   "usable": true
+  },
+  {
+   "take": 7,
+   "clearness": 15.3,
+   "pitch": 224,
+   "usable": true
+  },
+  {
+   "take": 8,
+   "clearness": 16.5,
+   "pitch": 255,
+   "usable": true
+  },
+  {
+   "take": 9,
+   "clearness": 16.5,
+   "pitch": 270,
+   "usable": false
+  }
+ ],
+ "low-female": [
+  {
+   "take": 0,
+   "clearness": 13.3,
+   "pitch": 106,
+   "usable": false
+  },
+  {
+   "take": 1,
+   "clearness": 14.8,
+   "pitch": 197,
+   "usable": false
+  },
+  {
+   "take": 2,
+   "clearness": 16.7,
+   "pitch": 169,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 15.4,
+   "pitch": 185,
+   "usable": false
+  },
+  {
+   "take": 4,
+   "clearness": 18.4,
+   "pitch": 144,
+   "usable": true
+  }
+ ],
+ "news-female": [
+  {
+   "take": 0,
+   "clearness": 14.4,
+   "pitch": 224,
+   "usable": true
+  },
+  {
+   "take": 1,
+   "clearness": 14.5,
+   "pitch": 224,
+   "usable": true
+  },
+  {
+   "take": 2,
+   "clearness": 15.0,
+   "pitch": 189,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 14.7,
+   "pitch": 220,
+   "usable": true
+  },
+  {
+   "take": 4,
+   "clearness": 14.2,
+   "pitch": 233,
+   "usable": false
+  },
+  {
+   "take": 5,
+   "clearness": 12.7,
+   "pitch": 253,
+   "usable": false
+  },
+  {
+   "take": 6,
+   "clearness": 15.4,
+   "pitch": 218,
+   "usable": true
+  },
+  {
+   "take": 7,
+   "clearness": 14.6,
+   "pitch": 233,
+   "usable": false
+  },
+  {
+   "take": 8,
+   "clearness": 14.4,
+   "pitch": 231,
+   "usable": false
+  },
+  {
+   "take": 9,
+   "clearness": 15.8,
+   "pitch": 207,
+   "usable": true
+  }
+ ],
+ "elder-female": [
+  {
+   "take": 0,
+   "clearness": 18.9,
+   "pitch": 214,
+   "usable": true
+  },
+  {
+   "take": 1,
+   "clearness": 16.1,
+   "pitch": 116,
+   "usable": false
+  },
+  {
+   "take": 2,
+   "clearness": 17.6,
+   "pitch": 183,
+   "usable": true
+  },
+  {
+   "take": 3,
+   "clearness": 16.8,
+   "pitch": 211,
+   "usable": true
+  }
+ ]
+}

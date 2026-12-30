@@ -1,0 +1,66 @@
+{
+ "calm-male": {
+  "clip": "calm-male.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A mature Indian man, about 50 years old, with a deep, velvety, full voice and a soft Indian English accent. Calm, warm and wise, never harsh. Studio recording, very clean and dry sound, close microphone, no background noise, no echo, no breathiness, no rasp.",
+  "clean": 12.5
+ },
+ "soft-female": {
+  "clip": "soft-female.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "An Indian woman, about 40 years old, with a soft, rich, low voice and a natural Indian English accent. Warm, calm and reassuring. Studio recording, very clean and dry sound, close microphone, no background noise, no echo, no breathiness, no rasp.",
+  "clean": 17.0
+ },
+ "default": {
+  "male": "young-male",
+  "female": "young-female"
+ },
+ "deep-male": {
+  "clip": "deep-male.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "An Indian man, about 55 years old, with a very deep, full, resonant bass voice and a natural Indian English accent. Slow, serious and warm, like a film trailer narrator.",
+  "clean": 13.4
+ },
+ "story-male": {
+  "clip": "story-male.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A warm Indian storyteller, a man about 35 years old. Smooth, gentle, medium-pitched voice, lively and expressive, with a natural Indian English accent, as if telling a story to friends. Clear words.",
+  "clean": 13.0
+ },
+ "young-female": {
+  "clip": "young-female.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A friendly young Indian woman, about 27 years old. Smooth, sweet, warm voice of medium pitch, relaxed and optimistic, with a natural Indian English accent. Clear words, easy pace.",
+  "clean": 17.3
+ },
+ "low-female": {
+  "clip": "low-female.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "An Indian woman, about 45 years old, with a deep, low-pitched, rich and velvety voice and a natural Indian English accent. Slow, warm and confident.",
+  "clean": 18.0
+ },
+ "news-female": {
+  "clip": "news-female.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "An Indian female news presenter, about 36 years old. Firm, crisp, polished medium voice, confident and trustworthy, with an educated Indian English accent and precise words.",
+  "clean": 15.7
+ },
+ "elder-female": {
+  "clip": "elder-female.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A kind Indian grandmother, about 65 years old, telling a story to her family. Gentle, tender, mature voice, unhurried and loving, with a natural Indian English accent. Smooth and clear.",
+  "clean": 18.8
+ },
+ "young-male": {
+  "clip": "young-male.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A friendly young Indian man, about 26 years old. Smooth, warm, natural male voice of medium pitch, relaxed and optimistic, with a natural Indian English accent. Clear words, easy pace.",
+  "clean": 12.4
+ },
+ "news-male": {
+  "clip": "news-male.wav",
+  "text": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+  "made_from": "A calm Indian man, about 42 years old, reading the evening news. Smooth, full, rounded medium voice, steady and trustworthy, with an educated Indian English accent. Clear words, even pace.",
+  "clean": 12.9
+ }
+}

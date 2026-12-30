@@ -1,0 +1,75 @@
+{
+ "ref": "For forty years, one small part has decided which countries lead, and which ones wait. India has tried to make it before. This is the story of what went wrong, and what is finally going right.",
+ "clean": " Studio recording, very clean and dry sound, close microphone, no background noise, no echo, no breathiness, no rasp.",
+ "lines": [
+  "This is a turbine blade. It works in gas hotter than its own melting point.",
+  "India has been trying to master both for about forty years. In both, it fell behind. But something is changing.",
+  "Micron, Kaynes and C G Semi, in Sanand. Suchi, in Surat. And C D I L, in Mohali."
+ ],
+ "voices": {
+  "young-male": {
+   "sex": "male",
+   "pitch": [
+    122,
+    170
+   ],
+   "about": "A friendly young Indian man, about 26 years old. Smooth, warm, natural male voice of medium pitch, relaxed and optimistic, with a natural Indian English accent. Clear words, easy pace."
+  },
+  "deep-male": {
+   "sex": "male",
+   "pitch": [
+    75,
+    108
+   ],
+   "about": "An Indian man, about 55 years old, with a very deep, full, resonant bass voice and a natural Indian English accent. Slow, serious and warm, like a film trailer narrator."
+  },
+  "story-male": {
+   "sex": "male",
+   "pitch": [
+    116,
+    155
+   ],
+   "about": "A warm Indian storyteller, a man about 35 years old. Smooth, gentle, medium-pitched voice, lively and expressive, with a natural Indian English accent, as if telling a story to friends. Clear words."
+  },
+  "news-male": {
+   "sex": "male",
+   "pitch": [
+    108,
+    150
+   ],
+   "about": "A calm Indian man, about 42 years old, reading the evening news. Smooth, full, rounded medium voice, steady and trustworthy, with an educated Indian English accent. Clear words, even pace."
+  },
+  "young-female": {
+   "sex": "female",
+   "pitch": [
+    200,
+    265
+   ],
+   "about": "A friendly young Indian woman, about 27 years old. Smooth, sweet, warm voice of medium pitch, relaxed and optimistic, with a natural Indian English accent. Clear words, easy pace."
+  },
+  "low-female": {
+   "sex": "female",
+   "pitch": [
+    135,
+    182
+   ],
+   "about": "An Indian woman, about 45 years old, with a deep, low-pitched, rich and velvety voice and a natural Indian English accent. Slow, warm and confident."
+  },
+  "news-female": {
+   "sex": "female",
+   "pitch": [
+    175,
+    225
+   ],
+   "about": "An Indian female news presenter, about 36 years old. Firm, crisp, polished medium voice, confident and trustworthy, with an educated Indian English accent and precise words."
+  },
+  "elder-female": {
+   "sex": "female",
+   "pitch": [
+    155,
+    225
+   ],
+   "about": "A kind Indian grandmother, about 65 years old, telling a story to her family. Gentle, tender, mature voice, unhurried and loving, with a natural Indian English accent. Smooth and clear."
+  }
+ }
+}

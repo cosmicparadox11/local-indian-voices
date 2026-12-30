@@ -1,0 +1,11 @@
+# large or private: models, Python environment, your own recordings and results
+/qwen
+/models
+/said/
+/new-voices/
+/compare/
+/me/
+__pycache__/
+*.log
+*.tmp
+.env

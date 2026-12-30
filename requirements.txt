@@ -1,0 +1,9 @@
+# tested with Python 3.11 on Windows 11; install torch first (see setup.ps1)
+qwen-tts==0.1.1
+transformers==4.57.3
+accelerate==1.12.0
+huggingface_hub==0.36.2
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.17.1
+numpy==2.4.6

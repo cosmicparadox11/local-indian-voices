@@ -1,0 +1,102 @@
+{
+ "calm-male": {
+  "clearness": 13.1,
+  "pause_level": -39.5,
+  "pitch": 125,
+  "pitch_range": [
+   101,
+   167
+  ],
+  "seconds": 22.0
+ },
+ "soft-female": {
+  "clearness": 17.8,
+  "pause_level": -53.8,
+  "pitch": 192,
+  "pitch_range": [
+   168,
+   242
+  ],
+  "seconds": 21.0
+ },
+ "deep-male": {
+  "clearness": 13.9,
+  "pause_level": -42.8,
+  "pitch": 97,
+  "pitch_range": [
+   81,
+   125
+  ],
+  "seconds": 24.7
+ },
+ "story-male": {
+  "clearness": 13.4,
+  "pause_level": -57.5,
+  "pitch": 122,
+  "pitch_range": [
+   99,
+   158
+  ],
+  "seconds": 24.3
+ },
+ "young-female": {
+  "clearness": 18.2,
+  "pause_level": -53.2,
+  "pitch": 247,
+  "pitch_range": [
+   202,
+   309
+  ],
+  "seconds": 22.9
+ },
+ "low-female": {
+  "clearness": 18.7,
+  "pause_level": -67.1,
+  "pitch": 137,
+  "pitch_range": [
+   127,
+   160
+  ],
+  "seconds": 28.0
+ },
+ "news-female": {
+  "clearness": 16.3,
+  "pause_level": -43.8,
+  "pitch": 194,
+  "pitch_range": [
+   162,
+   231
+  ],
+  "seconds": 21.0
+ },
+ "elder-female": {
+  "clearness": 19.6,
+  "pause_level": -47.7,
+  "pitch": 203,
+  "pitch_range": [
+   163,
+   240
+  ],
+  "seconds": 27.1
+ },
+ "young-male": {
+  "clearness": 13.1,
+  "pause_level": -46.6,
+  "pitch": 134,
+  "pitch_range": [
+   104,
+   207
+  ],
+  "seconds": 22.9
+ },
+ "news-male": {
+  "clearness": 13.8,
+  "pause_level": -51.4,
+  "pitch": 130,
+  "pitch_range": [
+   100,
+   163
+  ],
+  "seconds": 26.6
+ }
+}

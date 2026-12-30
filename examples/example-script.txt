@@ -1,0 +1,6 @@
+# Example script. Lines that start with # are notes and are not read.
+M: In 1989, a fire destroyed India's first chip plant at Mohali. The loss was about ₹60 crore.
+F: It took eight years to start again. By then, the world had moved on.
+
+M: Now look at 2026. India spends $36 billion a year on imported chips, and nearly 20% of the world's chip designers live here.
+F: So the question is simple: can the 2nd attempt succeed? CDIL, in Mohali, and Micron, in Sanand, are already at work.
