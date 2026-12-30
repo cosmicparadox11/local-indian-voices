@@ -9,7 +9,7 @@ import addons, update
 from clean_voice import EFFECTS, clean, load, report, tone
 from finish import finish, with_music
 from gpu_wait import others
-from listen import hear
+from listen import hear, share, unwritten
 from script_text import names, pieces, sentences, spoken
 ME = H/"me"; PROJ, REC, VOI, NEW, MUS = (ME/x for x in ("projects", "recordings", "voices", "designs", "music"))   # private: never part of the public copy
 for d in (PROJ, REC, VOI, NEW, MUS): d.mkdir(parents=True, exist_ok=True)
@@ -133,7 +133,7 @@ class Live:   # one live session: microphone chunks in, the changed voice out
         if b.get("voice"):
             V, _ = voices()
             if b["voice"] not in V: raise ValueError("There is no voice with that name.")
-            s.rate = 24000; s.job = "live"+s.id; E.add(dict(op="live", job=s.job, clip=V[b["voice"]]["clip"], chunk=max(.24, min(1., float(b.get("chunk", .4)))), steps=max(2, min(10, int(b.get("steps", 5))))), s.on)
+            s.rate = 24000; s.job = "live"+s.id; E.add(dict(op="live", job=s.job, clip=V[b["voice"]]["clip"], chunk=max(.24, min(1., float(b.get("chunk", .32)))), steps=max(2, min(10, int(b.get("steps", 5))))), s.on)
         else: s.ready.set()
         Live.now = s
     def on(s, e):
@@ -225,7 +225,7 @@ def post(path, b):
             ev = E.end[r["job"]]
             if not ev[0].wait(1800): raise ValueError("That took too long.")
             if ev[1]: raise ValueError(ev[1])
-        P = proj(i)[1]; return dict(id=i, wav=P["result"]["url"]+".wav", mp3=P["result"]["url"]+".mp3", seconds=P["result"]["seconds"])
+        P = proj(i)[1]; return dict(id=i, wav=P["result"]["url"]+".wav", mp3=P["result"]["url"]+".mp3", seconds=P["result"]["seconds"], unsure=[l["say"] for l in P["lines"] if not (best(l) or {}).get("ok")])
     if path == "/api/clean":
         s = REC/name_ok(b["file"]); o = {k: v for k, v in b.get("opt", {}).items()}
         if not s.exists(): raise ValueError("That recording is gone.")
@@ -301,6 +301,9 @@ def post(path, b):
         if len(t.split()) < 6: raise ValueError("Write down exactly what is said in the recording, at least 6 words.")
         x = load(src, 24000); r = report(x, 24000)
         if not 3 <= r["seconds"] <= 40: raise ValueError(f"Use a recording of 5 to 25 seconds. This one is {r['seconds']:.0f} seconds.")
+        if b.get("file") and not b.get("sure"):   # a voice whose text does not match its recording reads nonsense
+            said = hear({"x": src}).get("x", ""); a, z = unwritten(t, said); more = [f'before your text: "{a}"'] * (len(a.split()) > 1) + [f'after your text: "{z}"'] * (len(z.split()) > 1)
+            if said and (more or share(t, said) < .5): return dict(ask=("The recording has more words " + " and ".join(more) if more else f'The recording sounds different from your text. We heard: "{said[:300]}"') + ". The text must cover every word, or the voice reads nonsense. Save it as it is?")
         import soundfile as sf
         with LOCK: sf.write(VOI/f"{n}.wav", x, 24000); D = read(VOI/"voices.json"); D[n] = dict(clip=f"{n}.wav", text=t, about=b.get("about", "")[:400], sex=b.get("sex", "male"), clean=max(8, (r["clearness"] or 12)-1), made="recorded" if b.get("file") else "designed"); write(VOI/"voices.json", D)
         return dict(name=n)

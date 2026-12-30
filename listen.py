@@ -15,6 +15,11 @@ def hear(files):
 def share(text, heard):
     A, B = [[w for w in re.findall(r"[a-z']+", x.lower()) if w not in NUM] for x in (text, heard)]
     return 1. if not A else sum(x.size for x in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks())/len(A)
+def unwritten(text, heard):
+    """The words heard before and after the written text. A voice whose text leaves out words of its recording reads nonsense, so these are worth asking about."""
+    W = lambda x: re.findall(r"[a-z0-9']+", x.lower()); A, B = W(text), W(heard); m = [x for x in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks() if x.size]
+    if not m: return " ".join(B), ""
+    a, z = m[0], m[-1]; return " ".join(B[:max(0, a.b-a.a)]), " ".join(B[z.b+z.size+len(A)-z.a-z.size:])
 def pitch(x, sr):
     """[middle, low, high] in Hz"""
     n = int(sr*.05); x = np.asarray(x, "f8")

@@ -53,7 +53,7 @@ The strip at the bottom always shows what is happening, how much graphics memory
 ### Use your own voice
 
 1. In **Record**, read the text shown for 8 to 20 seconds in a quiet room.
-2. Open "Save this as a voice", check the words, name it and confirm that the voice is yours.
+2. Open "Save this as a voice", check that the text has every word of the recording, name it and confirm that the voice is yours.
 3. Choose it in **Script**. The copy follows the mood of the recording, so save one voice for each mood: calm, excited, serious.
 
 Your recordings, voices and projects stay in the `me` folder. Git ignores that folder, so they are never uploaded with the code. Removed items go to `me/removed`.
@@ -80,7 +80,27 @@ We added noise to a clean recording and compared the result with the original:
 
 This removes steady noise, such as a fan, AC or hiss, and needs no add-on. It reduces room echo only slightly. For other people talking, traffic or music, use the Voice Cleaner add-on.
 
-The Voice Cleaner has not been measured here yet. Its developers' own figures are on its [model page](https://huggingface.co/inworld/voice-isolator-v1.5).
+The Voice Cleaner, measured the same way with one 12-second clip of a saved voice:
+
+| Sound added | Match with the clean voice, before | After |
+|---|---|---|
+| Another person talking | 8 dB | 15 dB |
+| Clattering (simulated) | 17 dB | 30 dB |
+| Nothing | same | almost unchanged (60 dB) |
+
+It works about 3 times faster than the recording plays, and uses about 3.4 GB of graphics memory. The developers' own figures are on its [model page](https://huggingface.co/inworld/voice-isolator-v1.5).
+
+### How well the voice changing works
+
+We turned one 12-second clip of the `young-male` voice into two other voices:
+
+| Target | Pitch, before and after | Target pitch | Likeness to the target, 1 is identical | Words the recogniser heard |
+|---|---|---|---|---|
+| `young-female` | 144 to 240 Hz | 255 Hz | 0.94 | 84% |
+| `deep-male` | 144 to 106 Hz | 100 Hz | 0.95 | 84% |
+| Original clip | | | | 88% |
+
+The timing did not shift. Live, each 320 ms piece takes about 180 ms to change on an RTX 4070 Laptop, with no gaps in the test. The Live screen showed a delay of 0.7 to 1 second. The likeness comes from the model's own voice comparison, not from listeners.
 
 ## Downloads
 
@@ -278,7 +298,7 @@ Each idea exists elsewhere on its own, and larger open projects such as [Voicebo
 - Voice Cleaner works best with one other person. A loud crowd is reduced, not removed. It needs the graphics card to be quick.
 - Live Focus learns your voice in the first few seconds of speech, and the sound pauses briefly when it switches on. Its output has telephone-like detail, up to 8 kHz.
 - The Voice Changer adds an inaudible mark to finished recordings that says the sound was made by AI. Live sound does not have this mark.
-- Voice Cleaner and Voice Changer are still being tested on the graphics card. Speaking live in a saved voice has a longer delay than the pitch changer, because it works in pieces of about half a second.
+- Speaking live in a saved voice has a delay of 0.7 to 1 second, because it works in pieces of a third of a second. That suits streams and recordings better than a quick conversation. With Live Focus as well, it is slightly longer, with one pause of about a second while it learns your voice.
 - The Base model takes no written directions for emotion. Personality comes from the voice, the expression dial, speed, pauses and tone.
 - The accent comes from a description, so its strength can vary between voices.
 - Four of the men are close in pitch (122 to 134 Hz) and differ mainly in tone and pace.

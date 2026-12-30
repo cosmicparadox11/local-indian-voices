@@ -27,16 +27,16 @@ def prompt(v):
     if k not in PROMPT: PROMPT[k] = m.create_voice_clone_prompt(ref_audio=v["clip"], ref_text=v["text"])
     return PROMPT[k]
 def judge(f, x, sr, text, weight=8):
-    c = score(x, sr)["hnr"]; c = 0. if c != c else c; h = hear({"x": f}).get("x", ""); w = share(text, h); rate = syl(text)/(len(x)/sr); ok = w >= .6 and 2.2 <= rate <= 6.2
+    c = score(x, sr)["hnr"]; c = 0. if c != c else c; h = hear({"x": f}).get("x", ""); w = share(text, h); rate = syl(text)/(len(x)/sr); few = len(text.split()) < 3; ok = (few or w >= .6) and (.8 if few else 2.2) <= rate <= 6.2
     return dict(clean=c, words=round(w, 2), heard=h, rate=round(rate, 1), ok=ok, q=round(c+weight*w-(0 if ok else 20), 2), seconds=round(len(x)/sr, 2), pitch=pitch(x, sr)[0])
 def speak(r):
     o = r["opt"]; D = Path(r["dir"]); D.mkdir(parents=True, exist_ok=True); want = max(1, int(o.get("takes", 2))); goal = float(o.get("clear", 12)); T = float(o.get("expression", .8)); t0 = time.time(); made = 0
     for l in r["lines"]:
         if r["job"] in STOP: break
-        p = prompt(l["voice"]); say(ev="line", job=r["job"], k=l["k"], state="recording"); best = None; n0 = int(l.get("from", 0)); done = 0
+        p = prompt(l["voice"]); cap = min(900, int((syl(l["say"])/1.8+4)*12.5)); say(ev="line", job=r["job"], k=l["k"], state="recording"); best = None; n0 = int(l.get("from", 0)); done = 0
         while done < want + (1 if want > 1 and best and (not best["ok"] or best["clean"] < goal) else 0) and r["job"] not in STOP:
             b = min(2, want-done) if done < want else 1; last = done >= want; temp = .55 if last else T; torch.manual_seed(int(o.get("seed", 7)) + 101*(n0+done) + sum(map(ord, l["k"]))); torch.cuda.empty_cache()
-            xs, sr = model("qwen-base").generate_voice_clone(text=[l["say"]]*b, language=["English"]*b, voice_clone_prompt=p, max_new_tokens=900, temperature=temp, subtalker_temperature=temp, top_p=float(o.get("variety", 1.)), repetition_penalty=1.05)
+            xs, sr = model("qwen-base").generate_voice_clone(text=[l["say"]]*b, language=["English"]*b, voice_clone_prompt=p, max_new_tokens=cap, temperature=temp, subtalker_temperature=temp, top_p=float(o.get("variety", 1.)), repetition_penalty=1.05)
             for x in xs:
                 x = trim(np.asarray(x, "float32").squeeze(), sr); f = D/f"{l['k']}-{n0+done}.wav"; sf.write(f, x, sr); j = judge(f, x, sr, l["say"], float(o.get("weight", 8))); made += j["seconds"]; done += 1; say(ev="take", job=r["job"], k=l["k"], n=n0+done-1, file=str(f), **j)
                 if best is None or j["q"] > best["q"]: best = j

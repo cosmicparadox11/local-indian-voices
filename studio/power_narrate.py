@@ -24,7 +24,7 @@ def clean(r): m = model("cleaner"); say(ev="step", text="Separating the voices")
 def change(r): m = model("changer"); save(r["out"], m.run(power.sound(r["src"], 16000), r["clip"], int(r.get("steps", 10)), lambda i, n: say(ev="step", text=f"Changing the voice, part {i+1} of {n}")), m.SR)
 def live(r):
     while not LIVE.empty(): LIVE.get()
-    m = model("changer"); L = power.LiveChange(m, r["clip"], chunk=r.get("chunk", .4), steps=int(r.get("steps", 5))); say(ev="live", job=r["job"], n=L.n, delay=round(L.n/16000+L.ah/16000+.01, 2)); say(ev="step", text="Live voice is on")
+    m = model("changer"); L = power.LiveChange(m, r["clip"], chunk=r.get("chunk", .32), steps=int(r.get("steps", 5))); say(ev="live", job=r["job"], n=L.n, delay=round(L.n/16000+L.ah/16000+.01, 2)); say(ev="step", text="Live voice is on")
     while r["job"] not in STOP:
         try: c = LIVE.get(timeout=15)
         except queue.Empty: break   # the page was closed
